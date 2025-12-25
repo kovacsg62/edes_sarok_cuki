@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <title>Édes Sarok Cukrászda</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        :root {
+            --primary: #ff2fa0;
+            --secondary: #ff7ad9;
+            --light: #ffd6f1;
+            --bg: #fff8fc;
+            --text: #333;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, Helvetica, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+        }
+
+        /* 🎨 NEON SZÍNMINTÁK */
+        .theme-switcher {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            padding: 12px;
+            background: #111;
+        }
+        .color {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            cursor: pointer;
+            border: 2px solid #fff;
+            box-shadow: 0 0 8px currentColor, 0 0 14px currentColor;
+        }
+
+        header {
+            background-color: var(--primary);
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+        nav {
+            background-color: var(--secondary);
+            padding: 10px;
+            text-align: center;
+        }
+        nav a {
+            color: var(--text);
+            margin: 0 15px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        section {
+            padding: 40px 20px;
+            max-width: 900px;
+            margin: auto;
+        }
+        h2 {
+            color: var(--primary);
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        table th, table td {
+            border: 1px solid #ddd;
+            padding: 12px;
+        }
+        table th {
+            background-color: var(--light);
+        }
+        .contact-box {
+            background-color: var(--light);
+            padding: 20px;
+            border-radius: 8px;
+        }
+        footer {
+            background-color: var(--primary);
+            color: white;
+            text-align: center;
+            padding: 15px;
+            margin-top: 40px;
+        }
+    </style>
+</head>
+<body>
+
+<!-- 🌈 NEON SZÍNVÁLASZTÓ -->
+<div class="theme-switcher">
+    <div class="color" style="color:#ff2fa0; background:#ff2fa0" onclick="setTheme('neonPink')"></div>
+    <div class="color" style="color:#39ff14; background:#39ff14" onclick="setTheme('neonGreen')"></div>
+    <div class="color" style="color:#00e5ff; background:#00e5ff" onclick="setTheme('neonBlue')"></div>
+    <div class="color" style="color:#fff700; background:#fff700" onclick="setTheme('neonYellow')"></div>
+</div>
+
+<header>
+    <h1>Édes Sarok Cukrászda</h1>
+    <p>Házi sütemények • Torták • Kávék</p>
+</header>
+
+<nav>
+    <a href="#arjegyzek">Árjegyzék</a>
+    <a href="#elerhetoseg">Elérhetőség</a>
+</nav>
+
+<section id="arjegyzek">
+    <h2>🍰 Árjegyzék</h2>
+    <table>
+        <tr>
+            <th>Termék</th>
+            <th>Leírás</th>
+            <th>Ár</th>
+        </tr>
+        <tr>
+            <td>Dobos torta (szelet)</td>
+            <td>Klasszikus csokoládés vajkrémmel</td>
+            <td>950 Ft</td>
+        </tr>
+        <tr>
+            <td>Eszterházy torta (szelet)</td>
+            <td>Diós piskóta, vaníliás krém</td>
+            <td>980 Ft</td>
+        </tr>
+        <tr>
+            <td>Sajttorta</td>
+            <td>New York stílusú, gyümölcsöntettel</td>
+            <td>1 050 Ft</td>
+        </tr>
+        <tr>
+            <td>Macaron (1 db)</td>
+            <td>Vegyes ízekben</td>
+            <td>420 Ft</td>
+        </tr>
+        <tr>
+            <td>Kávé / Cappuccino</td>
+            <td>Frissen őrölt kávéból</td>
+            <td>690 Ft</td>
+        </tr>
+    </table>
+</section>
+
+<section id="elerhetoseg">
+    <h2>📍 Elérhetőség</h2>
+    <div class="contact-box">
+        <p><strong>Cím:</strong> 1234 Budapest, Cukor utca 7.</p>
+        <p><strong>Telefon:</strong> +36 30 123 4567</p>
+        <p><strong>E-mail:</strong> info@edessarok.hu</p>
+        <p><strong>Nyitvatartás:</strong><br>
+            H–P: 9:00 – 18:00<br>
+            Sz–V: 10:00 – 16:00
+        </p>
+    </div>
+</section>
+
+<footer>
+    <p>© 2025 Édes Sarok Cukrászda – Minden jog fenntartva</p>
+</footer>
+
+<script>
+function setTheme(theme) {
+    const root = document.documentElement;
+
+    const themes = {
+        neonPink: {
+            primary: '#ff2fa0',
+            secondary: '#ff7ad9',
+            light: '#ffd6f1',
+            bg: '#fff8fc'
+        },
+        neonGreen: {
+            primary: '#39ff14',
+            secondary: '#7dff6a',
+            light: '#d8ffd0',
+            bg: '#f6fff4'
+        },
+        neonBlue: {
+            primary: '#00e5ff',
+            secondary: '#5ff3ff',
+            light: '#d6fbff',
+            bg: '#f4feff'
+        },
+        neonYellow: {
+            primary: '#fff700',
+            secondary: '#fff95c',
+            light: '#fffccf',
+            bg: '#fffef2'
+        }
+    };
+
+    const t = themes[theme];
+    root.style.setProperty('--primary', t.primary);
+    root.style.setProperty('--secondary', t.secondary);
+    root.style.setProperty('--light', t.light);
+    root.style.setProperty('--bg', t.bg);
+}
+</script>
+
+</body>
+</html>
